@@ -1,218 +1,115 @@
-/* style.css – tampilan untuk index.html dan belajar.html */
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar – MyGhazi</title>
+  <meta name="description" content="Aplikasi pembelajaran interaktif tentang lima peperangan Rasulullah ﷺ.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-/* ===== 1. VARIABEL WARNA (ganti di sini saja) ===== */
-:root {
-  --primary: #4B148C;      /* warna utama (ungu) */
-  --secondary: #7B45C6;    /* warna sekunder (ungu terang) */
-  --accent: #F6B72E;       /* warna aksen (kuning keemasan) */
-  --bg-main: #2B0A52;      /* background utama (ungu gelap) */
-  --bg-card: #FFF0DE;      /* background section/card (krem) */
-  --text-main: #3D126D;    /* teks utama (ungu tua) */
-  --text-soft: #806A9B;    /* teks sekunder (ungu lembut) */
-  --white: #ffffff;
-  --soft-white: #E6DBF5;   /* teks terang di atas ungu */
-  /* warna ceria tambahan */
-  --pink: #FF6FAE;
-  --mint: #3DD6A3;
-  --sky: #4DA3FF;
-  --orange: #FF9142;
-  --pastel-yellow: #FFE7A3;
-  --pastel-pink: #FFD3E0;
-  --pastel-sky: #D5E7FF;
-  --pastel-mint: #CDF2E0;
-  --pastel-lilac: #E7DAFB;
-  --radius: 22px;
-  --shadow: 0 10px 30px color-mix(in srgb, var(--bg-main) 22%, transparent);
-}
+  <!-- NAVBAR: di mobile berubah menjadi hamburger -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">MyGhazi</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <nav id="navMenu" class="nav-menu">
+        <a href="index.html#beranda">Beranda</a>
+        <a href="index.html#masalah">Masalah</a>
+        <a href="index.html#solusi">Solusi</a>
+        <a href="index.html#fitur">Fitur</a>
+        <a href="index.html#akses">Akses</a>
+        <a href="index.html#tim">Tim</a>
+        <a href="belajar.html" class="nav-belajar">Belajar</a>
+      </nav>
+    </div>
+  </header>
 
-/* ===== 2. DASAR ===== */
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.7; color: var(--white); background: var(--bg-main); }
-img { max-width: 100%; display: block; }
-a { color: inherit; }
-h1, h2, h3 { line-height: 1.2; }
-h2 { font-size: clamp(1.8rem, 4.2vw, 2.5rem); font-weight: 800; margin-bottom: 14px; }
-.container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 22px; }
-.center { text-align: center; }
-.lead { max-width: 62ch; color: var(--soft-white); margin-bottom: 34px; }
-.center .lead { margin-left: auto; margin-right: auto; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-/* label kecil di atas judul section */
-.eyebrow { display: inline-block; padding: 4px 16px; margin-bottom: 14px; border-radius: 999px; background: var(--pink); color: var(--bg-main); font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  <main>
+    <!-- 1 & 2. HEADER + DESKRIPSI -->
+    <section class="learn-top">
+      <div class="container">
+        <h1>Menelusuri Jejak Peperangan Rasulullah ﷺ</h1>
+        <p>Pembelajaran bertahap untuk mengenal lima peperangan Rasulullah ﷺ melalui materi, media visual, permainan, dan kuis.</p>
+      </div>
+    </section>
 
-/* ===== 3. NAVBAR ===== */
-.navbar { position: sticky; top: 0; z-index: 100; background: color-mix(in srgb, var(--bg-main) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid color-mix(in srgb, var(--white) 12%, transparent); transition: box-shadow .3s; }
-.navbar.scrolled { box-shadow: 0 6px 24px color-mix(in srgb, var(--bg-main) 70%, transparent); }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 66px; position: relative; }
-.logo { font-weight: 900; font-size: 1.4rem; text-decoration: none; background: linear-gradient(90deg, var(--accent), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.nav-menu { display: flex; gap: 4px; align-items: center; }
-.nav-menu a { text-decoration: none; padding: 8px 14px; border-radius: 999px; color: var(--soft-white); transition: background .25s, color .25s; }
-.nav-menu a:hover { background: var(--primary); color: var(--accent); }
-.nav-menu .nav-belajar { background: var(--accent); color: var(--bg-main); font-weight: 800; margin-left: 6px; }
-.nav-menu .nav-belajar:hover { background: var(--white); color: var(--primary); }
-.nav-toggle { display: none; background: none; border: 0; color: var(--white); font-size: 1.8rem; cursor: pointer; }
+    <div class="learn-body">
+      <div class="container learn-layout">
 
-/* ===== 4. TOMBOL ===== */
-.btn { display: inline-block; padding: 14px 30px; border-radius: 999px; font-weight: 800; text-decoration: none; transition: transform .25s, box-shadow .25s, background .25s; }
-.btn:hover { transform: translateY(-4px); box-shadow: 0 12px 24px color-mix(in srgb, var(--bg-main) 45%, transparent); }
-.btn-accent { background: var(--accent); color: var(--bg-main); }
-.btn-outline { border: 2px solid var(--soft-white); color: var(--white); }
-.btn-outline:hover { background: var(--white); color: var(--primary); }
-.btn-big { padding: 18px 44px; font-size: 1.15rem; }
-.btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
+        <!-- 3 & 4. SIDEBAR: daftar bab dan materi. Untuk menambah materi, salin satu baris <button class="materi-btn"> -->
+        <aside class="sidebar">
+          <button class="sidebar-toggle" id="sidebarToggle">☰ Pilih Materi</button>
+          <div class="sidebar-body" id="sidebarBody">
+          <details id="bab-1" open>
+            <summary>Bab 1: Perang Badar</summary>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/yiO-LlhsGO4" data-title="Latar Belakang Perang Badar" data-open="https://www.youtube.com/watch?v=yiO-LlhsGO4" data-intro="Tahukah kalian, Perang Badar terjadi pada bulan Ramadan tahun 2 Hijriah, ketika sekitar tiga ratus orang kaum Muslimin menghadapi pasukan Quraisy yang jumlahnya sekitar seribu orang? Bagaimana peristiwa besar ini bermula? Yuk, simak videonya." data-ratio="16 / 9" data-max="100%">Latar Belakang Perang Badar</button>
+            <button class="materi-btn" data-src="https://www.canva.com/design/DAHb48Jbg6g/oKj3gzsD6kVq8NuxdT2sJA/view?embed" data-title="Glosarium Perang Badar" data-open="https://www.canva.com/design/DAHb48Jbg6g/oKj3gzsD6kVq8NuxdT2sJA/view" data-ratio="1 / 1" data-max="min(100%, 85vh)">Glosarium Perang Badar</button>
+            <button class="materi-btn" data-src="https://www.canva.com/design/DAHc9gCEUWY/dJEhGEJXXm9Xcyad9PPMDw/view?embed" data-title="Komik Perang Badar" data-open="https://www.canva.com/design/DAHc9gCEUWY/dJEhGEJXXm9Xcyad9PPMDw/view" data-ratio="1 / 1" data-max="min(100%, 85vh)">Komik Perang Badar</button>
+            <button class="materi-btn" data-src="https://docs.google.com/forms/d/e/1FAIpQLSdJ2tScFnpKo9AAefr_xFAJUHyv_8fmmWWcyHoh0YK_nhvnig/viewform?embedded=true" data-title="Kuis Perang Badar" data-open="https://docs.google.com/forms/d/e/1FAIpQLSdJ2tScFnpKo9AAefr_xFAJUHyv_8fmmWWcyHoh0YK_nhvnig/viewform" data-ratio="3 / 4" data-max="min(100%, 720px)">Kuis Perang Badar</button>
+          </details>
+          <details id="bab-2">
+            <summary>Bab 2: Perang Uhud</summary>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/AxKnGUJXn3g" data-title="Bara Dendam dari Makkah" data-open="https://www.youtube.com/watch?v=AxKnGUJXn3g" data-intro="Tahukah kalian, setelah kekalahan di Badar, kaum Quraisy menyimpan dendam dan menyiapkan pasukan sekitar tiga ribu orang untuk menyerang Madinah? Inilah awal dari Perang Uhud pada tahun 3 Hijriah." data-ratio="16 / 9" data-max="100%">Bara Dendam dari Makkah</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/JZdNz9PWk3A" data-title="Musyawarah di Madinah" data-open="https://www.youtube.com/watch?v=JZdNz9PWk3A" data-intro="Tahukah kalian, Rasulullah ﷺ tidak memutuskan sendiri, melainkan bermusyawarah dengan para sahabat: bertahan di dalam Madinah atau menyambut musuh di luar kota? Hasil musyawarah itu menentukan arah perang." data-ratio="16 / 9" data-max="100%">Musyawarah di Madinah</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/x0svJrKlDvI" data-title="Tiga Ratus Orang Berbalik Pulang" data-open="https://www.youtube.com/watch?v=x0svJrKlDvI" data-intro="Tahukah kalian, di tengah perjalanan menuju Uhud, sekitar tiga ratus orang dari pasukan kembali ke Madinah bersama Abdullah bin Ubay? Mengapa mereka berbalik pulang?" data-ratio="16 / 9" data-max="100%">Tiga Ratus Orang Berbalik Pulang</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/ScWTw8KIdrA" data-title="Lima Puluh Pemanah di Atas Bukit" data-open="https://www.youtube.com/watch?v=ScWTw8KIdrA" data-intro="Tahukah kalian, Rasulullah ﷺ menempatkan sekitar lima puluh pemanah di atas sebuah bukit kecil, dipimpin Abdullah bin Jubair, dengan pesan penting yang tidak boleh dilanggar? Apa pesan itu?" data-ratio="16 / 9" data-max="100%">Lima Puluh Pemanah di Atas Bukit</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/cPXLfJY9D-w" data-title="Pedang Abu Dujanah dan Hamzah" data-open="https://www.youtube.com/watch?v=cPXLfJY9D-w" data-intro="Tahukah kalian, Rasulullah ﷺ pernah mengangkat pedangnya dan bertanya siapa yang sanggup menunaikan haknya, lalu Abu Dujanah yang menerimanya? Di medan yang sama, Hamzah bin Abdul Muthalib dikenal sebagai Singa Allah." data-ratio="16 / 9" data-max="100%">Pedang Abu Dujanah dan Hamzah</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/e0VEAkwGhwc" data-title="Saat Harta Mengalahkan Pesan" data-open="https://www.youtube.com/watch?v=e0VEAkwGhwc" data-intro="Tahukah kalian, pasukan Muslim sebenarnya hampir meraih kemenangan, tetapi sebagian besar pemanah meninggalkan posisinya karena tergoda harta rampasan perang? Apa akibatnya bagi kaum Muslimin?" data-ratio="16 / 9" data-max="100%">Saat Harta Mengalahkan Pesan</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/kt_Hs1qh0Bc" data-title="Muhammad Telah Terbunuh!" data-open="https://www.youtube.com/watch?v=kt_Hs1qh0Bc" data-intro="Tahukah kalian, di tengah kekacauan pertempuran tersebar kabar bahwa Rasulullah ﷺ telah wafat, padahal beliau masih hidup? Bagaimana kabar itu memengaruhi para sahabat?" data-ratio="16 / 9" data-max="100%">Muhammad Telah Terbunuh!</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/T93IXtBiGHA" data-title="Perisai Hidup untuk Rasulullah" data-open="https://www.youtube.com/watch?v=T93IXtBiGHA" data-intro="Tahukah kalian, banyak sahabat, seperti Thalhah bin Ubaidillah dan Abu Dujanah, menjadikan tubuh mereka sebagai perisai demi melindungi Rasulullah ﷺ? Seperti apa kisah keberanian mereka?" data-ratio="16 / 9" data-max="100%">Perisai Hidup untuk Rasulullah</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/7SXQJp8xVVY" data-title="Duka dan Kemuliaan Para Syuhada" data-open="https://www.youtube.com/watch?v=7SXQJp8xVVY" data-intro="Tahukah kalian, sekitar tujuh puluh sahabat gugur di Uhud, termasuk paman Rasulullah ﷺ, Hamzah bin Abdul Muthalib? Mereka dikenang sebagai para syuhada." data-ratio="16 / 9" data-max="100%">Duka dan Kemuliaan Para Syuhada</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/1YHB1jC3LRM" data-title="Pelajaran dari Uhud" data-open="https://www.youtube.com/watch?v=1YHB1jC3LRM" data-intro="Tahukah kalian, kekalahan di Uhud menyimpan pelajaran besar tentang ketaatan, kesabaran, dan kebersamaan yang masih relevan sampai sekarang? Pelajaran apa saja yang bisa kita ambil?" data-ratio="16 / 9" data-max="100%">Pelajaran dari Uhud</button>
+            <button class="materi-btn" data-src="https://syarifudindani123-arch.github.io/Game-uhud/Uhud.html" data-title="Game Perang Uhud" data-open="https://syarifudindani123-arch.github.io/Game-uhud/Uhud.html" data-ratio="4 / 3" data-max="100%">Game Perang Uhud</button>
+            <button class="materi-btn" data-src="https://www.canva.com/design/DAHboF8u5GA/7FLShH4CWbfXSX87DuIGiQ/view?embed" data-title="Glosarium Perang Uhud" data-open="https://www.canva.com/design/DAHboF8u5GA/7FLShH4CWbfXSX87DuIGiQ/view" data-ratio="1 / 1" data-max="min(100%, 85vh)">Glosarium Perang Uhud</button>
+            <button class="materi-btn" data-src="https://docs.google.com/forms/d/e/1FAIpQLSef_LO-hmrvKIKTNfYMJdYgVoESeZw20EgNaIwPMi5QMKCPMw/viewform?embedded=true" data-title="Kuis Perang Uhud" data-open="https://docs.google.com/forms/d/e/1FAIpQLSef_LO-hmrvKIKTNfYMJdYgVoESeZw20EgNaIwPMi5QMKCPMw/viewform" data-ratio="3 / 4" data-max="min(100%, 720px)">Kuis Perang Uhud</button>
+          </details>
+          <details id="bab-3">
+            <summary>Bab 3: Perang Khandaq</summary>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/PVYf7AuZ9UU" data-title="Pembukaan dan Latar Belakang Perang" data-open="https://www.youtube.com/watch?v=PVYf7AuZ9UU" data-intro="Tahukah kalian, Perang Khandaq juga disebut Perang Ahzab, yang berarti perang melawan gabungan banyak kelompok yang bersekutu? Mengapa mereka bersatu untuk menyerang Madinah?" data-ratio="16 / 9" data-max="100%">Pembukaan dan Latar Belakang Perang</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/I_8p_3iK-tg" data-title="Strategi Salman Al-Farisi dan Penggalian Parit" data-open="https://www.youtube.com/watch?v=I_8p_3iK-tg" data-intro="Tahukah kalian, ide menggali parit di sekeliling Madinah berasal dari usulan Salman Al-Farisi, sahabat yang berasal dari Persia? Strategi bertahan ini belum lazim di kalangan bangsa Arab saat itu." data-ratio="16 / 9" data-max="100%">Strategi Salman Al-Farisi dan Penggalian Parit</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/ZCx2_Jf0baI" data-title="Kedatangan Musuh dan Pengepungan Madinah" data-open="https://www.youtube.com/watch?v=ZCx2_Jf0baI" data-intro="Tahukah kalian, pasukan sekutu yang mengepung Madinah berjumlah sekitar sepuluh ribu orang? Seperti apa suasana kota selama pengepungan berlangsung?" data-ratio="16 / 9" data-max="100%">Kedatangan Musuh dan Pengepungan Madinah</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/Z05cBqwwzIM" data-title="Ujian dan Pertolongan Allah" data-open="https://www.youtube.com/watch?v=Z05cBqwwzIM" data-intro="Tahukah kalian, di tengah ketakutan dan kesulitan, Allah mengirimkan angin kencang dan pasukan yang tidak terlihat kepada pasukan musuh? Kisah ini diabadikan dalam Al-Qur&#x27;an, QS. Al-Ahzab ayat 9." data-ratio="16 / 9" data-max="100%">Ujian dan Pertolongan Allah</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/nZvup2kHF1s" data-title="Mundurnya Pasukan Musuh dan Hikmah Perang" data-open="https://www.youtube.com/watch?v=nZvup2kHF1s" data-intro="Tahukah kalian, setelah badai melanda perkemahan mereka, pasukan sekutu akhirnya pulang tanpa pertempuran besar? Hikmah apa yang bisa kita petik dari peristiwa ini?" data-ratio="16 / 9" data-max="100%">Mundurnya Pasukan Musuh dan Hikmah Perang</button>
+            <button class="materi-btn" data-src="https://syarifudindani123-arch.github.io/Minigamekhandaq/Khandaq.html" data-title="Game Perang Khandaq" data-open="https://syarifudindani123-arch.github.io/Minigamekhandaq/Khandaq.html" data-ratio="4 / 3" data-max="100%">Game Perang Khandaq</button>
+            <button class="materi-btn" data-src="https://docs.google.com/forms/d/e/1FAIpQLSflpS2LYAfdIMabS8G1bRb0ZMj7grsSoA_xlQ6q7zGtHbxMxA/viewform?embedded=true" data-title="Kuis Perang Khandaq" data-open="https://docs.google.com/forms/d/e/1FAIpQLSflpS2LYAfdIMabS8G1bRb0ZMj7grsSoA_xlQ6q7zGtHbxMxA/viewform" data-ratio="3 / 4" data-max="min(100%, 720px)">Kuis Perang Khandaq</button>
+            <button class="materi-btn" data-src="https://www.canva.com/design/DAHb5KJXErE/AHJxN3WxQraACAXqwOremw/view?embed" data-title="Glosarium Perang Khandaq" data-open="https://www.canva.com/design/DAHb5KJXErE/AHJxN3WxQraACAXqwOremw/view" data-ratio="1 / 1" data-max="min(100%, 85vh)">Glosarium Perang Khandaq</button>
+          </details>
+          <details id="bab-4">
+            <summary>Bab 4: Fathu Makkah (Side Story)</summary>
+            <button class="materi-btn" data-src="https://syarifudindani123-arch.github.io/Fathu-Makkah/myghazii.html" data-title="Menuju Peristiwa Fathu Makkah" data-open="https://syarifudindani123-arch.github.io/Fathu-Makkah/myghazii.html" data-ratio="4 / 3" data-max="100%">Menuju Peristiwa Fathu Makkah</button>
+          </details>
+          <details id="bab-5">
+            <summary>Bab 5: Perang Hunain</summary>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/4Ju2bt5fNdU" data-title="Latar Belakang Perang Hunain" data-open="https://www.youtube.com/watch?v=4Ju2bt5fNdU" data-intro="Tahukah kalian, di Perang Hunain jumlah pasukan Muslim sekitar dua belas ribu orang, tetapi pada awalnya mereka justru terdesak? Mengapa itu bisa terjadi?" data-ratio="16 / 9" data-max="100%">Latar Belakang Perang Hunain</button>
+            <button class="materi-btn" data-src="https://www.canva.com/design/DAHb5i_Fowg/Q4SxGsW6moJ2x87GyMCUDw/view?embed" data-title="Glosarium Perang Hunain" data-open="https://www.canva.com/design/DAHb5i_Fowg/Q4SxGsW6moJ2x87GyMCUDw/view" data-ratio="1 / 1" data-max="min(100%, 85vh)">Glosarium Perang Hunain</button>
+            <button class="materi-btn" data-src="https://www.canva.com/design/DAHb5WYRi7Y/S9vwZIdcbWp4-JalSBFwoA/view?embed" data-title="Komik Perang Hunain" data-open="https://www.canva.com/design/DAHb5WYRi7Y/S9vwZIdcbWp4-JalSBFwoA/view" data-ratio="1 / 1" data-max="min(100%, 85vh)">Komik Perang Hunain</button>
+            <button class="materi-btn" data-src="https://docs.google.com/forms/d/e/1FAIpQLSefX8aRAzHjeHXZNgOaSj9K-KycAdoFzQWMNFlHjI5xQCpr_w/viewform?embedded=true" data-title="Kuis Perang Hunain" data-open="https://docs.google.com/forms/d/e/1FAIpQLSefX8aRAzHjeHXZNgOaSj9K-KycAdoFzQWMNFlHjI5xQCpr_w/viewform" data-ratio="3 / 4" data-max="min(100%, 720px)">Kuis Perang Hunain</button>
+          </details>
+          </div>
+        </aside>
 
-/* ===== 5. HERO ===== */
-.hero { position: relative; overflow: hidden; padding: 76px 0 96px;
-  background:
-    radial-gradient(circle at 10% 15%, color-mix(in srgb, var(--pink) 38%, transparent), transparent 42%),
-    radial-gradient(circle at 92% 10%, color-mix(in srgb, var(--sky) 32%, transparent), transparent 40%),
-    radial-gradient(circle at 75% 100%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 42%),
-    linear-gradient(160deg, var(--bg-main), var(--primary)); }
-.hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
-.hero h1 { font-size: clamp(3.2rem, 9vw, 5.4rem); font-weight: 900; letter-spacing: -2px; background: linear-gradient(90deg, var(--accent), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.tagline { font-size: 1.4rem; font-weight: 700; margin: 4px 0 16px; }
-.hero-text > p:not(.tagline) { max-width: 50ch; margin-bottom: 28px; color: var(--soft-white); }
-.stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-.stats li { list-style: none; padding: 10px 20px; border-radius: var(--radius); background: color-mix(in srgb, var(--white) 10%, transparent); border: 1px solid color-mix(in srgb, var(--white) 20%, transparent); font-size: .9rem; color: var(--soft-white); }
-.stats strong { display: block; font-size: 1.6rem; line-height: 1.1; color: var(--accent); }
-.hero-image { position: relative; }
-.hero-image::before, .hero-image::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
-.hero-image::before { background: var(--accent); transform: rotate(-5deg); }
-.hero-image::after { background: var(--pink); transform: rotate(4deg); }
-.hero-image img { position: relative; z-index: 1; width: 100%; max-height: 480px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); border: 5px solid var(--white); }
-.hero-image .img-fallback { position: relative; z-index: 1; min-height: 320px; }
+        <!-- 5. AREA MATERI: satu materi tampil sekali -->
+        <section class="viewer">
+          <h2 id="viewerTitle">Pilih materi di samping</h2>
+          <p class="viewer-intro" id="viewerIntro" hidden></p>
+          <iframe id="viewerFrame" title="Materi pembelajaran" allowfullscreen allow="fullscreen; autoplay; encrypted-media"></iframe>
+          <p class="viewer-note">Jika materi tidak tampil, <a id="viewerOpen" href="#" target="_blank" rel="noopener">buka di tab baru</a>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
 
-/* ===== 6. SECTION ===== */
-.section { padding: 88px 0; }
-.section-light { background: var(--bg-card); color: var(--text-main); }
-.section-light .lead { color: var(--text-soft); }
-.section-dark { background: var(--bg-main); }
-.section-purple { background: linear-gradient(160deg, var(--primary), var(--bg-main)); }
-.section-cta { padding: 90px 0; background: linear-gradient(135deg, var(--secondary), var(--pink)); }
-.section-cta .lead { color: var(--white); }
-.section-cta .eyebrow { background: var(--white); color: var(--primary); }
+  <!-- 7. FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Kelompok MyGhazi</strong></p>
+      <p>Mahasiswa Program Studi Pendidikan Agama Islam &copy; 2026</p>
+      <p>Proyek pengembangan media pembelajaran digital MyGhazi.</p>
+    </div>
+  </footer>
 
-/* ===== 7. CARD MASALAH ===== */
-.grid { display: grid; gap: 22px; }
-.grid-3 { grid-template-columns: repeat(3, 1fr); }
-.grid-4 { grid-template-columns: repeat(4, 1fr); }
-.card { position: relative; border-radius: var(--radius); padding: 28px; transition: transform .3s, box-shadow .3s; }
-.card:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
-.card h3 { margin-bottom: 8px; font-size: 1.2rem; }
-.problem { background: var(--white); color: var(--text-main); border-top: 7px solid var(--accent); }
-.problem:nth-child(2) { border-top-color: var(--pink); }
-.problem:nth-child(3) { border-top-color: var(--sky); }
-.problem p { color: var(--text-soft); }
-.num { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 14px; border-radius: 50%; background: var(--accent); color: var(--bg-main); font-weight: 900; font-size: 1.2rem; }
-.problem:nth-child(2) .num { background: var(--pink); }
-.problem:nth-child(3) .num { background: var(--sky); }
-.note { margin-top: 32px; padding: 20px 26px; border-radius: var(--radius); background: var(--primary); color: var(--white); }
-.note strong { color: var(--accent); }
-
-/* ===== 8. SOLUSI ===== */
-.stages { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 34px; counter-reset: tahap; }
-.stages li { counter-increment: tahap; text-align: center; padding: 20px 10px; border-radius: var(--radius); background: color-mix(in srgb, var(--white) 10%, transparent); border: 1px solid color-mix(in srgb, var(--white) 18%, transparent); font-weight: 700; transition: transform .3s; }
-.stages li:hover { transform: translateY(-6px); }
-.stages li::before { content: counter(tahap); display: grid; place-items: center; width: 42px; height: 42px; margin: 0 auto 10px; border-radius: 50%; color: var(--bg-main); font-weight: 900; background: var(--pink); }
-.stages li:nth-child(2)::before { background: var(--accent); }
-.stages li:nth-child(3)::before { background: var(--mint); }
-.stages li:nth-child(4)::before { background: var(--sky); }
-.stages li:nth-child(5)::before { background: var(--orange); }
-.how { padding: 22px 26px; margin-bottom: 26px; border-radius: var(--radius); border-left: 7px solid var(--accent); background: color-mix(in srgb, var(--white) 8%, transparent); color: var(--soft-white); }
-.how strong { color: var(--accent); }
-.benefit { background: color-mix(in srgb, var(--white) 10%, transparent); border: 1px solid color-mix(in srgb, var(--white) 18%, transparent); }
-.benefit::before { content: "✓"; display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 12px; border-radius: 50%; background: var(--mint); color: var(--bg-main); font-weight: 900; }
-.benefit p { color: var(--soft-white); }
-
-/* ===== 9. FITUR ===== */
-.feature { color: var(--text-main); }
-.feature p { opacity: .85; }
-.feature .icon { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 14px; border-radius: 16px; color: var(--white); font-size: 1.4rem; font-weight: 900; }
-.f-yellow { background: var(--pastel-yellow); } .f-yellow .icon { background: var(--orange); }
-.f-pink { background: var(--pastel-pink); } .f-pink .icon { background: var(--pink); }
-.f-mint { background: var(--pastel-mint); } .f-mint .icon { background: var(--mint); }
-.f-sky { background: var(--pastel-sky); } .f-sky .icon { background: var(--sky); }
-
-/* ===== 10. AKSES ===== */
-.pilih-bab { margin: 34px 0 14px; font-weight: 700; }
-.bab-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-.bab-links a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; padding: 10px 20px; border-radius: 999px; background: var(--white); color: var(--primary); font-weight: 800; transition: transform .25s, background .25s; }
-.bab-links a::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--dot, var(--accent)); }
-.bab-links a:nth-child(1) { --dot: var(--pink); } .bab-links a:nth-child(2) { --dot: var(--accent); }
-.bab-links a:nth-child(3) { --dot: var(--mint); } .bab-links a:nth-child(4) { --dot: var(--sky); }
-.bab-links a:nth-child(5) { --dot: var(--orange); }
-.bab-links a:hover { transform: translateY(-4px); background: var(--accent); color: var(--bg-main); }
-
-/* ===== 11. TIM ===== */
-.grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 22px; }
-.member { text-align: center; padding: 28px 16px; border-radius: var(--radius); background: var(--white); transition: transform .3s, box-shadow .3s; }
-.member:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
-.member img { width: 128px; height: 128px; margin: 0 auto 16px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 5px var(--ring, var(--pink)); }
-.member:nth-child(1) { --ring: var(--pink); } .member:nth-child(2) { --ring: var(--accent); }
-.member:nth-child(3) { --ring: var(--sky); } .member:nth-child(4) { --ring: var(--mint); }
-.member:nth-child(5) { --ring: var(--orange); }
-.member h3 { font-size: 1.05rem; color: var(--primary); }
-.member p { color: var(--text-soft); font-size: .9rem; }
-
-/* ===== 12. FALLBACK GAMBAR (dibuat oleh JavaScript) ===== */
-.img-fallback { display: flex; align-items: center; justify-content: center; background: #ebe6f1; color: #6b6577; text-align: center; padding: 12px; min-height: 120px; border-radius: var(--radius); font-size: .9rem; }
-.member .img-fallback { width: 128px; height: 128px; margin: 0 auto 16px; border-radius: 50%; min-height: 0; font-size: .72rem; }
-
-/* ===== 13. FOOTER ===== */
-.footer { background: var(--bg-main); color: var(--soft-white); text-align: center; padding: 40px 0; font-size: .95rem; border-top: 6px solid transparent; border-image: linear-gradient(90deg, var(--pink), var(--accent), var(--mint), var(--sky)) 1; }
-.footer strong { color: var(--accent); font-size: 1.1rem; }
-
-/* ===== 14. HALAMAN BELAJAR ===== */
-.learn-top { padding: 52px 0 46px;
-  background:
-    radial-gradient(circle at 90% 20%, color-mix(in srgb, var(--pink) 35%, transparent), transparent 45%),
-    radial-gradient(circle at 5% 100%, color-mix(in srgb, var(--sky) 30%, transparent), transparent 45%),
-    linear-gradient(160deg, var(--bg-main), var(--primary)); }
-.learn-top h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); font-weight: 900; background: linear-gradient(90deg, var(--accent), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.learn-top p { max-width: 62ch; margin-top: 8px; color: var(--soft-white); }
-.learn-body { background: var(--bg-card); color: var(--text-main); }
-.learn-layout { display: grid; grid-template-columns: 290px 1fr; gap: 28px; padding: 34px 22px 64px; align-items: start; }
-.sidebar { background: var(--white); border-radius: var(--radius); padding: 14px; position: sticky; top: 82px; max-height: calc(100vh - 104px); overflow-y: auto; box-shadow: var(--shadow); }
-.sidebar details { --warna: var(--pink); margin-bottom: 4px; }
-#bab-2 { --warna: var(--accent); } #bab-3 { --warna: var(--mint); } #bab-4 { --warna: var(--sky); } #bab-5 { --warna: var(--orange); }
-.sidebar summary { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 800; color: var(--primary); padding: 10px 8px; border-radius: 12px; }
-.sidebar summary:hover { background: var(--bg-card); }
-.sidebar summary::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--warna); }
-.materi-btn { display: block; width: 100%; text-align: left; border: 0; background: none; font: inherit; font-size: .93rem; color: var(--text-soft); padding: 8px 12px 8px 30px; border-radius: 12px; cursor: pointer; transition: background .25s, color .25s; }
-.materi-btn:hover { background: var(--pastel-lilac); color: var(--primary); }
-.materi-btn.active { background: linear-gradient(90deg, var(--primary), var(--secondary)); color: var(--white); font-weight: 700; }
-.sidebar-toggle { display: none; width: 100%; margin-bottom: 8px; padding: 13px; border: 0; border-radius: 999px; background: var(--primary); color: var(--white); font-weight: 800; cursor: pointer; }
-.viewer { background: var(--white); border-radius: var(--radius); padding: 26px; border-top: 8px solid var(--pink); box-shadow: var(--shadow); }
-.viewer h2 { color: var(--primary); font-size: 1.5rem; margin-bottom: 18px; }
-.viewer iframe { display: block; width: 100%; aspect-ratio: 16 / 9; margin: 0 auto; border: 0; border-radius: 16px; background: var(--pastel-lilac); }
-.viewer-note { margin-top: 14px; font-size: .92rem; color: var(--text-soft); }
-.viewer-note a { color: var(--primary); font-weight: 800; }
-
-/* ===== 15. ANIMASI ===== */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
-.reveal.show { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
-
-/* ===== 16. RESPONSIVE (HP & tablet) ===== */
-@media (max-width: 960px) {
-  .grid-4 { grid-template-columns: repeat(2, 1fr); }
-  .stages { grid-template-columns: repeat(3, 1fr); }
-}
-@media (max-width: 760px) {
-  .hero { padding: 48px 0 68px; }
-  .hero-grid { grid-template-columns: 1fr; gap: 44px; }
-  .hero-image { margin: 0 10px; }
-  .grid-3, .grid-4 { grid-template-columns: 1fr; }
-  .stages { grid-template-columns: repeat(2, 1fr); }
-  .section, .section-cta { padding: 60px 0; }
-  .nav-toggle { display: block; }
-  .nav-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; background: var(--bg-main); padding: 8px 22px 18px; border-bottom: 1px solid color-mix(in srgb, var(--white) 12%, transparent); }
-  .nav-menu.open { display: flex; }
-  .nav-menu .nav-belajar { margin: 6px 0 0; text-align: center; }
-  .learn-layout { grid-template-columns: 1fr; }
-  .sidebar { position: static; max-height: none; }
-  .sidebar-toggle { display: block; }
-  .sidebar-body { display: none; }
-  .sidebar-body.open { display: block; }
-}
+  <script src="script.js"></script>
+</body>
+</html>

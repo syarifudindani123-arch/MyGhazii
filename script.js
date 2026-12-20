@@ -44,12 +44,15 @@ if (tombolMateri.length) {
   const frame = document.getElementById("viewerFrame");
   const judul = document.getElementById("viewerTitle");
   const linkBuka = document.getElementById("viewerOpen");
+  const pengantar = document.getElementById("viewerIntro");
   const sidebarBody = document.getElementById("sidebarBody");
 
   function tampilkanMateri(tombol) {
     tombolMateri.forEach((t) => t.classList.remove("active"));
     tombol.classList.add("active");
     judul.textContent = tombol.dataset.title;
+    pengantar.textContent = tombol.dataset.intro || "";  // teks pengantar sebelum video
+    pengantar.hidden = !tombol.dataset.intro;
     frame.style.aspectRatio = tombol.dataset.ratio;  // bentuk bingkai: kotak / lebar / vertikal
     frame.style.maxWidth = tombol.dataset.max;
     frame.src = tombol.dataset.src;

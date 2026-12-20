@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar – MyGhazi</title>
+  <meta name="description" content="Aplikasi pembelajaran interaktif tentang lima peperangan Rasulullah ﷺ.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR: di mobile berubah menjadi hamburger -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">MyGhazi</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <nav id="navMenu" class="nav-menu">
+        <a href="index.html#beranda">Beranda</a>
+        <a href="index.html#masalah">Masalah</a>
+        <a href="index.html#solusi">Solusi</a>
+        <a href="index.html#fitur">Fitur</a>
+        <a href="index.html#akses">Akses</a>
+        <a href="index.html#tim">Tim</a>
+        <a href="belajar.html" class="nav-belajar">Belajar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1 & 2. HEADER + DESKRIPSI -->
+    <section class="learn-top">
+      <div class="container">
+        <h1>Menelusuri Jejak Peperangan Rasulullah ﷺ</h1>
+        <p>Pembelajaran bertahap untuk mengenal lima peperangan Rasulullah ﷺ melalui materi, media visual, permainan, dan kuis.</p>
+      </div>
+    </section>
+
+    <div class="learn-body">
+      <div class="container learn-layout">
+
+        <!-- 3 & 4. SIDEBAR: daftar bab dan materi. Untuk menambah materi, salin satu baris <button class="materi-btn"> -->
+        <aside class="sidebar">
+          <button class="sidebar-toggle" id="sidebarToggle">☰ Pilih Materi</button>
+          <div class="sidebar-body" id="sidebarBody">
+          <details id="bab-1" open>
+            <summary>Bab 1: Perang Badar</summary>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/yiO-LlhsGO4" data-title="Latar Belakang Perang Badar" data-open="https://www.youtube.com/watch?v=yiO-LlhsGO4" data-ratio="16 / 9" data-max="100%">Latar Belakang Perang Badar</button>
+            <button class="materi-btn" data-src="https://www.canva.com/design/DAHb48Jbg6g/oKj3gzsD6kVq8NuxdT2sJA/view?embed" data-title="Glosarium Perang Badar" data-open="https://www.canva.com/design/DAHb48Jbg6g/oKj3gzsD6kVq8NuxdT2sJA/view" data-ratio="1 / 1" data-max="min(100%, 85vh)">Glosarium Perang Badar</button>
+            <button class="materi-btn" data-src="https://www.canva.com/design/DAHc9gCEUWY/dJEhGEJXXm9Xcyad9PPMDw/view?embed" data-title="Komik Perang Badar" data-open="https://www.canva.com/design/DAHc9gCEUWY/dJEhGEJXXm9Xcyad9PPMDw/view" data-ratio="1 / 1" data-max="min(100%, 85vh)">Komik Perang Badar</button>
+            <button class="materi-btn" data-src="https://docs.google.com/forms/d/e/1FAIpQLSdJ2tScFnpKo9AAefr_xFAJUHyv_8fmmWWcyHoh0YK_nhvnig/viewform?embedded=true" data-title="Kuis Perang Badar" data-open="https://docs.google.com/forms/d/e/1FAIpQLSdJ2tScFnpKo9AAefr_xFAJUHyv_8fmmWWcyHoh0YK_nhvnig/viewform" data-ratio="3 / 4" data-max="min(100%, 720px)">Kuis Perang Badar</button>
+          </details>
+          <details id="bab-2">
+            <summary>Bab 2: Perang Uhud</summary>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/AxKnGUJXn3g" data-title="Bara Dendam dari Makkah" data-open="https://www.youtube.com/watch?v=AxKnGUJXn3g" data-ratio="16 / 9" data-max="100%">Bara Dendam dari Makkah</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/JZdNz9PWk3A" data-title="Musyawarah di Madinah" data-open="https://www.youtube.com/watch?v=JZdNz9PWk3A" data-ratio="16 / 9" data-max="100%">Musyawarah di Madinah</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/x0svJrKlDvI" data-title="Tiga Ratus Orang Berbalik Pulang" data-open="https://www.youtube.com/watch?v=x0svJrKlDvI" data-ratio="16 / 9" data-max="100%">Tiga Ratus Orang Berbalik Pulang</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/ScWTw8KIdrA" data-title="Lima Puluh Pemanah di Atas Bukit" data-open="https://www.youtube.com/watch?v=ScWTw8KIdrA" data-ratio="16 / 9" data-max="100%">Lima Puluh Pemanah di Atas Bukit</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/cPXLfJY9D-w" data-title="Pedang Abu Dujanah dan Hamzah" data-open="https://www.youtube.com/watch?v=cPXLfJY9D-w" data-ratio="16 / 9" data-max="100%">Pedang Abu Dujanah dan Hamzah</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/e0VEAkwGhwc" data-title="Saat Harta Mengalahkan Pesan" data-open="https://www.youtube.com/watch?v=e0VEAkwGhwc" data-ratio="16 / 9" data-max="100%">Saat Harta Mengalahkan Pesan</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/kt_Hs1qh0Bc" data-title="Muhammad Telah Terbunuh!" data-open="https://www.youtube.com/watch?v=kt_Hs1qh0Bc" data-ratio="16 / 9" data-max="100%">Muhammad Telah Terbunuh!</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/T93IXtBiGHA" data-title="Perisai Hidup untuk Rasulullah" data-open="https://www.youtube.com/watch?v=T93IXtBiGHA" data-ratio="16 / 9" data-max="100%">Perisai Hidup untuk Rasulullah</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/7SXQJp8xVVY" data-title="Duka dan Kemuliaan Para Syuhada" data-open="https://www.youtube.com/watch?v=7SXQJp8xVVY" data-ratio="16 / 9" data-max="100%">Duka dan Kemuliaan Para Syuhada</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/1YHB1jC3LRM" data-title="Pelajaran dari Uhud" data-open="https://www.youtube.com/watch?v=1YHB1jC3LRM" data-ratio="16 / 9" data-max="100%">Pelajaran dari Uhud</button>
+            <button class="materi-btn" data-src="https://syarifudindani123-arch.github.io/Game-uhud/Uhud.html" data-title="Game Perang Uhud" data-open="https://syarifudindani123-arch.github.io/Game-uhud/Uhud.html" data-ratio="4 / 3" data-max="100%">Game Perang Uhud</button>
+            <button class="materi-btn" data-src="https://www.canva.com/design/DAHboF8u5GA/7FLShH4CWbfXSX87DuIGiQ/view?embed" data-title="Glosarium Perang Uhud" data-open="https://www.canva.com/design/DAHboF8u5GA/7FLShH4CWbfXSX87DuIGiQ/view" data-ratio="1 / 1" data-max="min(100%, 85vh)">Glosarium Perang Uhud</button>
+            <button class="materi-btn" data-src="https://docs.google.com/forms/d/e/1FAIpQLSef_LO-hmrvKIKTNfYMJdYgVoESeZw20EgNaIwPMi5QMKCPMw/viewform?embedded=true" data-title="Kuis Perang Uhud" data-open="https://docs.google.com/forms/d/e/1FAIpQLSef_LO-hmrvKIKTNfYMJdYgVoESeZw20EgNaIwPMi5QMKCPMw/viewform" data-ratio="3 / 4" data-max="min(100%, 720px)">Kuis Perang Uhud</button>
+          </details>
+          <details id="bab-3">
+            <summary>Bab 3: Perang Khandaq</summary>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/PVYf7AuZ9UU" data-title="Pembukaan dan Latar Belakang Perang" data-open="https://www.youtube.com/watch?v=PVYf7AuZ9UU" data-ratio="16 / 9" data-max="100%">Pembukaan dan Latar Belakang Perang</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/I_8p_3iK-tg" data-title="Strategi Salman Al-Farisi dan Penggalian Parit" data-open="https://www.youtube.com/watch?v=I_8p_3iK-tg" data-ratio="16 / 9" data-max="100%">Strategi Salman Al-Farisi dan Penggalian Parit</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/ZCx2_Jf0baI" data-title="Kedatangan Musuh dan Pengepungan Madinah" data-open="https://www.youtube.com/watch?v=ZCx2_Jf0baI" data-ratio="16 / 9" data-max="100%">Kedatangan Musuh dan Pengepungan Madinah</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/Z05cBqwwzIM" data-title="Ujian dan Pertolongan Allah" data-open="https://www.youtube.com/watch?v=Z05cBqwwzIM" data-ratio="16 / 9" data-max="100%">Ujian dan Pertolongan Allah</button>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/nZvup2kHF1s" data-title="Mundurnya Pasukan Musuh dan Hikmah Perang" data-open="https://www.youtube.com/watch?v=nZvup2kHF1s" data-ratio="16 / 9" data-max="100%">Mundurnya Pasukan Musuh dan Hikmah Perang</button>
+            <button class="materi-btn" data-src="https://syarifudindani123-arch.github.io/Minigamekhandaq/Khandaq.html" data-title="Game Perang Khandaq" data-open="https://syarifudindani123-arch.github.io/Minigamekhandaq/Khandaq.html" data-ratio="4 / 3" data-max="100%">Game Perang Khandaq</button>
+            <button class="materi-btn" data-src="https://docs.google.com/forms/d/e/1FAIpQLSflpS2LYAfdIMabS8G1bRb0ZMj7grsSoA_xlQ6q7zGtHbxMxA/viewform?embedded=true" data-title="Kuis Perang Khandaq" data-open="https://docs.google.com/forms/d/e/1FAIpQLSflpS2LYAfdIMabS8G1bRb0ZMj7grsSoA_xlQ6q7zGtHbxMxA/viewform" data-ratio="3 / 4" data-max="min(100%, 720px)">Kuis Perang Khandaq</button>
+            <button class="materi-btn" data-src="https://www.canva.com/design/DAHb5KJXErE/AHJxN3WxQraACAXqwOremw/view?embed" data-title="Glosarium Perang Khandaq" data-open="https://www.canva.com/design/DAHb5KJXErE/AHJxN3WxQraACAXqwOremw/view" data-ratio="1 / 1" data-max="min(100%, 85vh)">Glosarium Perang Khandaq</button>
+          </details>
+          <details id="bab-4">
+            <summary>Bab 4: Fathu Makkah (Side Story)</summary>
+            <button class="materi-btn" data-src="https://syarifudindani123-arch.github.io/Fathu-Makkah/myghazii.html" data-title="Menuju Peristiwa Fathu Makkah" data-open="https://syarifudindani123-arch.github.io/Fathu-Makkah/myghazii.html" data-ratio="4 / 3" data-max="100%">Menuju Peristiwa Fathu Makkah</button>
+          </details>
+          <details id="bab-5">
+            <summary>Bab 5: Perang Hunain</summary>
+            <button class="materi-btn" data-src="https://www.youtube.com/embed/4Ju2bt5fNdU" data-title="Latar Belakang Perang Hunain" data-open="https://www.youtube.com/watch?v=4Ju2bt5fNdU" data-ratio="16 / 9" data-max="100%">Latar Belakang Perang Hunain</button>
+            <button class="materi-btn" data-src="https://www.canva.com/design/DAHb5i_Fowg/Q4SxGsW6moJ2x87GyMCUDw/view?embed" data-title="Glosarium Perang Hunain" data-open="https://www.canva.com/design/DAHb5i_Fowg/Q4SxGsW6moJ2x87GyMCUDw/view" data-ratio="1 / 1" data-max="min(100%, 85vh)">Glosarium Perang Hunain</button>
+            <button class="materi-btn" data-src="https://www.canva.com/design/DAHb5WYRi7Y/S9vwZIdcbWp4-JalSBFwoA/view?embed" data-title="Komik Perang Hunain" data-open="https://www.canva.com/design/DAHb5WYRi7Y/S9vwZIdcbWp4-JalSBFwoA/view" data-ratio="1 / 1" data-max="min(100%, 85vh)">Komik Perang Hunain</button>
+            <button class="materi-btn" data-src="https://docs.google.com/forms/d/e/1FAIpQLSefX8aRAzHjeHXZNgOaSj9K-KycAdoFzQWMNFlHjI5xQCpr_w/viewform?embedded=true" data-title="Kuis Perang Hunain" data-open="https://docs.google.com/forms/d/e/1FAIpQLSefX8aRAzHjeHXZNgOaSj9K-KycAdoFzQWMNFlHjI5xQCpr_w/viewform" data-ratio="3 / 4" data-max="min(100%, 720px)">Kuis Perang Hunain</button>
+          </details>
+          </div>
+        </aside>
+
+        <!-- 5. AREA MATERI: satu materi tampil sekali -->
+        <section class="viewer">
+          <h2 id="viewerTitle">Pilih materi di samping</h2>
+          <iframe id="viewerFrame" title="Materi pembelajaran" allowfullscreen allow="fullscreen; autoplay; encrypted-media"></iframe>
+          <p class="viewer-note">Jika materi tidak tampil, <a id="viewerOpen" href="#" target="_blank" rel="noopener">buka di tab baru</a>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Kelompok MyGhazi</strong></p>
+      <p>Mahasiswa Program Studi Pendidikan Agama Islam &copy; 2026</p>
+      <p>Proyek pengembangan media pembelajaran digital MyGhazi.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
